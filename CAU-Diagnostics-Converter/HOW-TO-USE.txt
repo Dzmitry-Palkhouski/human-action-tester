@@ -1,0 +1,15 @@
+CAU Diagnostics Converter
+=========================
+Turns an AQS Commercial Auto Detailed Worksheet (PDF) into compact text for the CodeMie validator.
+
+1. Unzip this folder to your computer.
+2. Double-click CAU-Diagnostics-Converter.html (opens in Chrome or Edge).
+3. Drop the worksheet PDF on the page.
+4. Click "Download .txt" (or "Copy text").
+5. Attach the .txt file or paste the text in the CodeMie chat with the CAU Diagnostics Validator.
+
+Notes
+- No installation and no internet connection are needed.
+- The PDF is processed in the browser tab only; it is not uploaded anywhere.
+- Open the file from your disk. It does not run inside a Teams / SharePoint / Outlook preview.
+- The PDF must contain selectable text (not a scan).
