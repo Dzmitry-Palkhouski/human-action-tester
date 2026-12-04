@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rating Dataset Studio - how to start and run the validation agent</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.5 -apple-system, "Segoe UI", Arial, sans-serif; color: #1c2430; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; line-height: 1.2; }
+  .sub { color: #5d6877; margin: 0 0 14pt; }
+  h2 { font-size: 14pt; margin: 16pt 0 6pt; padding-top: 8pt; border-top: 1px solid #d9dde3; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ol, ul { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  code { font: 9pt Menlo, Consolas, monospace; background: #eef0f3; padding: 1px 4px; border-radius: 3px; }
+  .num { display: inline-block; width: 19pt; height: 19pt; line-height: 19pt; text-align: center; border-radius: 50%; background: #16202e; color: #fff; font-size: 10pt; font-weight: 600; margin-right: 6pt; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figure img { width: 116mm; max-width: 100%; border: 1px solid #c5ccd6; border-radius: 5px; display: block; }
+  figcaption { color: #5d6877; font-size: 9pt; margin-top: 4pt; }
+  .term { background: #10151c; color: #d7dde5; font: 8.2pt/1.45 Menlo, Consolas, monospace; padding: 9pt 11pt; border-radius: 5px; white-space: pre-wrap; margin: 6pt 0 4pt; }
+  .term .c { color: #58c4dc; } .term .g { color: #5fd38a; } .term .y { color: #e3c567; } .term .r { color: #ff7b72; } .term .w { color: #fff; font-weight: 600; }
+  .tree { background: #f3f4f6; border: 1px solid #d9dde3; font: 9pt/1.5 Menlo, Consolas, monospace; padding: 8pt 11pt; border-radius: 5px; white-space: pre; margin: 6pt 0 8pt; break-inside: avoid; }
+  .note { background: #f3f6fb; border-left: 3px solid #1f5fbf; padding: 7pt 10pt; margin: 8pt 0; border-radius: 0 4px 4px 0; break-inside: avoid; }
+  .warn { background: #fdf6e3; border-left: 3px solid #b8860b; padding: 7pt 10pt; margin: 8pt 0; border-radius: 0 4px 4px 0; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+  th, td { text-align: left; padding: 4pt 7pt; border-bottom: 1px solid #d9dde3; vertical-align: top; }
+  th { background: #f0f2f5; }
+  .short { display: flex; gap: 10pt; margin: 10pt 0 4pt; }
+  .short div { flex: 1; border: 1px solid #d9dde3; border-radius: 6px; padding: 8pt 10pt; }
+  .short b { display: block; margin-bottom: 2pt; }
+  .pb { break-before: page; }
+  .foot { color: #5d6877; font-size: 8.5pt; margin-top: 16pt; border-top: 1px solid #d9dde3; padding-top: 6pt; }
+</style>
+</head>
+<body>
+
+<h1>Rating Dataset Studio</h1>
+<p class="sub">How to start the tool and run the validation agent on a worksheet. Windows, CodeMie CLI. Version of 2026-12-04.</p>
+
+<p>The studio is a local page. It checks an AQS rating worksheet (Commercial Auto OCP, Executive Safeguard Plus) against the rating documentation: first with plain code, then with a CodeMie CLI agent that writes the validation report. Files stay on your computer; only the agent talks to CodeMie.</p>
+
+<div class="short">
+  <div><b>1. Unpack</b><code>rating_studio.zip</code> to <code>C:\rating_studio</code></div>
+  <div><b>2. Double-click</b><code>setup.bat</code> - sign in when the browser opens</div>
+  <div><b>3. On the page</b>pick a preset, drop a worksheet, press <i>Run the agent</i></div>
+</div>
+
+<h2><span class="num">1</span>Unpack the archive</h2>
+<p>Unpack <code>rating_studio.zip</code> so that the files are in <code>C:\rating_studio</code>. Use a short path: Windows limits a full path to 260 characters, and a folder such as <code>Downloads\rating_studio (1)\rating_studio</code> can be too long later.</p>
+<div class="tree">C:\rating_studio\
+  setup.bat        <- first start: sets everything up and starts the studio
+  start.bat        <- every next start
+  GUIDE.pdf        <- this guide
+  README.md        <- details
+  python\          <- Python that comes with the archive (nothing to install)
+  ocp_studio\      <- the studio, presets and your results
+  codemie_agent\  esp_ca_agent\  docs_to_text\</div>
+<p>Nothing has to be installed beforehand. Python is inside the archive; Node.js is needed for CodeMie CLI, and the setup offers to download it when it is missing.</p>
+
+<h2><span class="num">2</span>First start: setup.bat</h2>
+<p>Double-click <code>setup.bat</code> (not <code>setup.ps1</code> - a double click on a <code>.ps1</code> file only opens it in Notepad). A console window opens and goes through seven steps. Steps that are already done are skipped.</p>
+<div class="term"><span class="w">Rating Dataset Studio - setup</span>
+Folder: C:\rating_studio
+
+<span class="c">[1] Python</span>
+<span class="g">    OK: Python 3.12.10</span>
+
+<span class="c">[2] Node.js</span>
+<span class="g">    OK: Node.js v22.x.x (C:\...\nodejs\node.exe)</span>
+
+<span class="c">[3] Certificates for Node.js</span>
+<span class="g">    OK: ... certificates of the Windows store written to C:\Users\you\win-roots.pem; user variable NODE_EXTRA_CA_CERTS set</span>
+
+<span class="c">[4] CodeMie CLI</span>
+    Installing @codemieai/code (a few minutes; npm warnings are normal) ...
+<span class="g">    OK: found: C:\...\codemie.cmd</span>
+
+<span class="c">[5] CodeMie profile (sign-in)</span>
+    'codemie setup' starts now. Choose CodeMie SSO, sign in in the browser, then pick the project and the model.</div>
+<figcaption>What the setup window prints, steps 1-5 (texts of the script; versions and paths differ on your computer).</figcaption>
+
+<h3>If Node.js is missing</h3>
+<p>Step 2 asks before it downloads anything. Press Enter to accept: the portable Node.js 22 is downloaded from nodejs.org (about 35 MB, checksum verified) into <code>C:\rating_studio\node</code>. Nothing is installed into Windows and no admin rights are needed.</p>
+<div class="term"><span class="c">[2] Node.js</span>
+<span class="y">    Node.js was not found on this computer.</span>
+    The portable Node.js 22 can be downloaded from nodejs.org (about 35 MB) and unpacked into
+      C:\rating_studio\node
+    Nothing is installed into Windows and no admin rights are needed.
+    Download it now? [Y/n]</div>
+
+<h3>Step 5 is the only manual step: sign in</h3>
+<p>The CodeMie wizard asks a few questions in the console window:</p>
+<ol>
+  <li><b>LLM provider</b> - choose <i>CodeMie SSO</i>.</li>
+  <li><b>CodeMie organization URL</b> - the address of your CodeMie.</li>
+  <li>The browser opens - <b>sign in</b> as usual. Return to the console window.</li>
+  <li><b>Project</b> - choose your project with the arrow keys and Enter.</li>
+  <li><b>Model</b> - choose a Claude model if the list has one. The prompts of the studio were tuned with Claude; another model works, but the report can differ in quality and format.</li>
+</ol>
+<div class="term">? Choose your LLM provider:
+<span class="c"> CodeMie SSO - Enterprise SSO Authentication with centralized model management</span>
+? CodeMie organization URL: https://...
+Opening browser for authentication...
+<span class="g">√ Authentication successful!</span>
+Found 2 accessible project(s)
+? Select your project: ...
+? Choose a model (14 available): ...
+<span class="g">√ Profile "..." configured successfully!</span></div>
+<figcaption>The sign-in dialog of CodeMie CLI 0.17.5.</figcaption>
+
+<p>After the sign-in the setup checks the agent and starts the studio:</p>
+<div class="term"><span class="c">[6] Agent codemie-claude</span>
+    Asking the agent to answer OK (up to two minutes) ...
+<span class="g">    OK: the agent answers</span>
+
+<span class="c">[7] Studio</span>
+    Page: http://127.0.0.1:8770/    Keep this window open; Ctrl+C stops the studio.
+    Next time start.bat is enough.
+Rating Dataset Studio: http://127.0.0.1:8770/   (Ctrl+C to stop)</div>
+
+<div class="note"><b>Keep the console window open</b> while you work: the studio runs in it. To stop the studio press Ctrl+C in that window or close it. <b>Next time</b> double-click <code>start.bat</code> - the page opens at once.</div>
+
+<h2><span class="num">3</span>The page</h2>
+<p>The browser opens <code>http://127.0.0.1:8770/</code>. The page has two parts: <b>A</b> builds a data source from documents and saves it with a prompt as a <i>preset</i>; <b>B</b> validates worksheets with a preset. The archive already has presets, so for a validation go straight to part B (scroll down to step 5).</p>
+<figure><img src="img/page_top.jpg" alt="Top of the page"><figcaption>Top of the page, part A. Not needed for a validation with an existing preset.</figcaption></figure>
+
+<h2><span class="num">4</span>Pick a preset (step 5 on the page)</h2>
+<p>A preset = the data source of one state + the prompt of the agent. Click the row of your product and state; it turns blue.</p>
+<figure><img src="img/step5_preset.jpg" alt="Step 5 - presets"><figcaption>Step 5: the preset "OCP Pennsylvania" is picked. The table shows the data source version, the "Rules:" line of the prompt and the worksheets already checked.</figcaption></figure>
+<table>
+  <tr><th>Preset in the archive</th><th>For</th></tr>
+  <tr><td>OCP Pennsylvania, OCP Maryland</td><td>Commercial Auto (Optional Class Plan) worksheets of that state</td></tr>
+  <tr><td>ESP California, ESP Ohio</td><td>Executive Safeguard Plus worksheets of that state</td></tr>
+</table>
+
+<h2><span class="num">5</span>Check a worksheet (step 6 on the page)</h2>
+<p>Drop the worksheet PDF on the dashed area, or press <i>choose a file</i>. The PDF must have selectable text (not a scan). A worksheet of another state or product is refused with a message.</p>
+<figure><img src="img/step6_check.jpg" alt="Step 6 - result of the code checks"><figcaption>Step 6 after a Commercial Auto worksheet was dropped: what code checked (OK / Mismatch / Verify) and the pre-check of arithmetic and totals. Below it the page lists every line that is not OK and what is left for the agent.</figcaption></figure>
+<ul>
+  <li><b>OCP:</b> code checks ZIP code in territory, base loss cost, LCM and the executed steps. A <i>Mismatch</i> here is already a finding.</li>
+  <li><b>ESP:</b> there are no code checks yet - the page shows only the converter pre-check; the comparison with the documentation is done by the agent.</li>
+</ul>
+
+<h2><span class="num">6</span>Run the agent (step 7 on the page)</h2>
+<p>In the list <b>CLI</b> keep <i>CodeMie CLI - Claude (codemie-claude)</i> and press <b>Run the agent</b>.</p>
+<figure><img src="img/step7_run.jpg" alt="Step 7 - before the run"><figcaption>Step 7: the folder of this worksheet, the CLI list and the button.</figcaption></figure>
+<p>The status shows <i>Running</i> with a timer. A run took 2-3 minutes in our tests; nothing is printed until the end. Do not close the page or the console window. <i>Stop</i> cancels the run.</p>
+<figure><img src="img/step7_report.jpg" alt="Step 7 - the report"><figcaption>Step 7 after the run: status "Finished" and the report. (Illustration made from a saved report; the policy number is masked.)</figcaption></figure>
+
+<h3>Reading the report</h3>
+<table>
+  <tr><th>Part</th><th>What it tells</th></tr>
+  <tr><td>First line <code>Rules: ...</code></td><td>Which version of the prompt made this report.</td></tr>
+  <tr><td>1. Verification Summary</td><td>Verdict PASS / FAIL / INCONCLUSIVE and the counts.</td></tr>
+  <tr><td>2. Confirmed Defects</td><td><code>BUG-n</code>: the system differs from an unambiguous requirement.</td></tr>
+  <tr><td>3. Requirement Inconsistencies</td><td>Documents disagree or say nothing - a question for business, not a defect.</td></tr>
+  <tr><td>4. Inconclusive Results</td><td>Could not be decided, with the value for each reading.</td></tr>
+  <tr><td>Inputs needed, Findings list, Evidence</td><td>What the worksheet does not print; one line per finding; the records the agent read.</td></tr>
+</table>
+<div class="warn"><b>The report is a draft for a person.</b> Check a finding against the document it cites before you raise a defect. Two runs on the same worksheet agree in substance but can number and group the findings differently.</div>
+
+<h3>Where the results are</h3>
+<p><i>Download the agent report (.md)</i> saves the report. Every finished run is also kept on disk, together with the prompt that made it:</p>
+<div class="tree">C:\rating_studio\ocp_studio\workspace\presets\&lt;preset&gt;\validation\&lt;worksheet&gt;\
+  agent_report.md            <- the last report
+  code_report.md             <- what code checked
+  runs\&lt;date_time&gt;\          <- every finished run: report, prompt, task</div>
+
+<h2><span class="num">7</span>If something goes wrong</h2>
+<table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>The setup window stops with a red line <code>STOPPED: ...</code></td><td>The line says what is missing. Fix it and run <code>setup.bat</code> again - finished steps are skipped.</td></tr>
+  <tr><td><code>self-signed certificate in certificate chain</code> during the sign-in</td><td>Close the window and run <code>setup.bat</code> again (step 3 gives Node.js the certificates of Windows). Do not switch certificate checks off.</td></tr>
+  <tr><td>The setup shows "The agent did not answer OK"</td><td>The studio starts anyway. Run <code>setup.bat -Reconfigure</code> to sign in again or to pick another model.</td></tr>
+  <tr><td>The CLI list on the page says "not installed"</td><td>Close the console window and start <code>start.bat</code> again - a window opened before the installation does not see the new commands.</td></tr>
+  <tr><td>Status <i>Failed</i> after a run</td><td>The grey block under the status shows what the CLI printed. Most often the sign-in has expired: <code>setup.bat -Reconfigure</code>.</td></tr>
+  <tr><td>"Port 8770 is busy"</td><td>The studio is already running - open <code>http://127.0.0.1:8770/</code>. Another port: <code>start.bat --port 8780</code>.</td></tr>
+  <tr><td>"This worksheet is for X, but the preset is for Y"</td><td>Pick the preset of that state in step 5.</td></tr>
+  <tr><td>An error with a very long file path</td><td>Move the folder to <code>C:\rating_studio</code>.</td></tr>
+</table>
+
+<h3>Options of setup.bat</h3>
+<table>
+  <tr><td><code>setup.bat -SkipCli</code></td><td>Start the studio without setting up the agent (data sources and code checks only).</td></tr>
+  <tr><td><code>setup.bat -Reconfigure</code></td><td>Run the sign-in again: other project, other model, expired session.</td></tr>
+  <tr><td><code>setup.bat -Port 8780</code></td><td>Another port for the page.</td></tr>
+</table>
+
+<h3>Changing the prompt, making your own preset</h3>
+<p><b>Change the logic of the agent:</b> step 5, <i>Edit the prompt of this preset</i>. Change the date in the <code>Rules:</code> line with every edit, save, and check the worksheet again (step 6) before the next run. The previous text is kept.</p>
+<p><b>New data source:</b> part A - pick the product and the state, drop the source documents, press <i>Build the data source</i>, then save it with the prompt as a new preset. Builders exist for OCP Maryland, OCP Colorado and ESP Ohio; other states use the data source that comes with the archive.</p>
+
+<div class="warn"><b>Do not share the archive outside the project.</b> It holds records made from rating documentation and the prompts. Your presets and results are in <code>ocp_studio\workspace</code>; to move to a newer archive, unpack it to a new folder and copy <code>ocp_studio\workspace\presets</code> over.</div>
+
+<p class="foot">Status on 2026-12-04: the studio and the agent run were tested on macOS; on Windows the studio start and the manual CodeMie CLI setup were tested, <code>setup.bat</code> was tested up to step 3. The console texts in this guide are the texts of the script. More details: README.md.</p>
+
+</body>
+</html>
